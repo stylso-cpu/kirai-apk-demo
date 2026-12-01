@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>كرائي | Kiraï — كراء معدات التصليحات والعمل في الجزائر</title>
+  <style>
+    :root {
+      --primary: #00875A;
+      --primary-dark: #006644;
+      --primary-deep: #064E3B;
+      --primary-light: #ECFDF5;
+      --primary-mid: #D1FAE5;
+      --accent: #F59E0B;
+      --accent-light: #FEF3C7;
+      --bg: #F1F5F9;
+      --surface: #FFFFFF;
+      --text-main: #0F172A;
+      --text-muted: #64748B;
+      --border: #E2E8F0;
+      --danger: #DC2626;
+      --danger-light: #FEE2E2;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(0, 135, 90, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Kufi Arabic', 'Tahoma', sans-serif;
+      background: linear-gradient(135deg, #064E3B 0%, #00875A 55%, #10B981 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      color: var(--text-main);
+    }
+
+    .phone-frame {
+      width: 100%;
+      max-width: 420px;
+      height: 820px;
+      max-height: 94vh;
+      background: var(--bg);
+      border-radius: 36px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35), 0 0 0 8px rgba(255, 255, 255, 0.14);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .status-bar {
+      background: var(--primary);
+      color: #FFFFFF;
+      padding: 10px 18px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .top-header {
+      background: linear-gradient(160deg, var(--primary) 0%, var(--primary-deep) 100%);
+      color: #FFFFFF;
+      padding: 10px 18px 20px;
+      border-bottom-left-radius: 26px;
+      border-bottom-right-radius: 26px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      opacity: 0.9;
+      font-weight: 600;
+    }
+
+    .lang-switch {
+      display: flex;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: #FFFFFF;
+      color: var(--primary-deep);
+    }
+
+    .search-box {
+      background: var(--surface);
+      border-radius: 15px;
+      padding: 4px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .search-box input {
+      border: none;
+      outline: none;
+      width: 100%;
+      padding: 9px 4px;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--text-main);
+      background: transparent;
+    }
+
+    .filter-strip {
+      padding: 12px 16px 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .wilaya-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+
+    .wilaya-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary-deep);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .wilaya-select {
+      border: 1px solid var(--primary-mid);
+      background: var(--primary-light);
+      color: var(--primary-deep);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .cats-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .cats-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .cat-chip.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 4px 10px rgba(0, 135, 90, 0.24);
+    }
+
+    .content-area {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-top: 2px;
+    }
+
+    .count-badge {
+      background: var(--primary-light);
+      color: var(--primary-deep);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+    }
+
+    .tool-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      gap: 12px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tool-card:hover {
+      transform: translateY(-1px);
+      border-color: var(--primary);
+    }
+
+    .tool-thumb {
+      width: 78px;
+      height: 78px;
+      border-radius: var(--radius-md);
+      background: var(--primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      flex-shrink: 0;
+    }
+
+    .tool-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .tool-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .tool-name {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.3;
+    }
+
+    .status-pill {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .status-avail {
+      background: var(--primary-mid);
+      color: var(--primary-deep);
+    }
+
+    .status-rented {
+      background: var(--danger-light);
+      color: var(--danger);
+    }
+
+    .tool-meta {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 3px;
+    }
+
+    .tool-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+    }
+
+    .price-tag {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .quick-btn {
+      background: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 10px;
+      padding: 5px 11px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .quick-btn:disabled {
+      background: #CBD5E1;
+      cursor: not-allowed;
+    }
+
+    .form-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--text-main);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--text-main);
+      background: #F8FAFC;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+      background: #FFFFFF;
+    }
+
+    .primary-btn {
+      width: 100%;
+      background: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 12px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(0, 135, 90, 0.25);
+    }
+
+    .primary-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .order-item {
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .order-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .order-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .bottom-nav {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 8px 6px 10px;
+      gap: 4px;
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 12px;
+    }
+
+    .nav-btn.active {
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: flex-end;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      background: var(--surface);
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+      padding: 18px;
+      max-height: 82%;
+      overflow-y: auto;
+      animation: slideUp 0.2s ease-out;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(40px); opacity: 0.6; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .close-btn {
+      border: none;
+      background: #F1F5F9;
+      color: var(--text-main);
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: absolute;
+      bottom: 78px;
+      left: 16px;
+      right: 16px;
+      background: var(--primary-deep);
+      color: #FFFFFF;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+      display: none;
+      z-index: 60;
+    }
+
+    .toast.show {
+      display: block;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body dir="rtl">
+  <div class="phone-frame">
+    <div class="status-bar">
+      <span>9:41</span>
+      <span>Kiraï Demo • Offline</span>
+    </div>
+
+    <header class="top-header">
+      <div class="header-row">
+        <div class="brand-box">
+          <div class="brand-logo" aria-label="Kiraï Logo">
+            <svg width="30" height="30" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="18" cy="18" r="15" fill="#ECFDF5" stroke="#00875A" stroke-width="2.2"/>
+              <path d="M18 9.5L20.1 12.1L23.3 11.4L23.9 14.6L26.8 16.1L25.6 19.1L27.1 21.9L24.5 23.8L24.4 27L21.2 26.8L18.8 29L16.4 26.8L13.2 27L13.1 23.8L10.5 21.9L12 19.1L10.8 16.1L13.7 14.6L14.3 11.4L17.5 12.1L18 9.5Z" fill="#00875A"/>
+              <circle cx="18" cy="19.2" r="4.4" fill="#FFFFFF"/>
+              <path d="M16.6 19.2L17.6 20.2L19.6 18.2" stroke="#006644" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title" id="t-appName">كرائي</div>
+            <div class="brand-sub" id="t-tagline">اكري معداتك في دقائق • الجزائر</div>
+          </div>
+        </div>
+
+        <div class="lang-switch" role="group" aria-label="Language Selector">
+          <button class="lang-btn active" data-lang="ar" onclick="setLanguage('ar')">عربي</button>
+          <button class="lang-btn" data-lang="fr" onclick="setLanguage('fr')">FR</button>
+          <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <span>🔍</span>
+        <input id="searchInput" type="text" oninput="renderTools()" placeholder="ابحث عن مثقاب، مولد، سقالة..." />
+      </div>
+    </header>
+
+    <div id="homeFilters" class="filter-strip">
+      <div class="wilaya-bar">
+        <span class="wilaya-label" id="t-wilayaLabel">📍 الولاية:</span>
+        <select id="wilayaSelect" class="wilaya-select" onchange="renderTools()"></select>
+      </div>
+      <div id="categoryChips" class="cats-scroll"></div>
+    </div>
+
+    <main id="mainContent" class="content-area"></main>
+
+    <div id="toastBox" class="toast"></div>
+
+    <nav class="bottom-nav">
+      <button class="nav-btn active" id="nav-home" onclick="switchTab('home')">
+        <span>🛠️</span>
+        <span id="t-navHome">المعدات</span>
+      </button>
+      <button class="nav-btn" id="nav-add" onclick="switchTab('add')">
+        <span>➕</span>
+        <span id="t-navAdd">أضف معدة</span>
+      </button>
+      <button class="nav-btn" id="nav-orders" onclick="switchTab('orders')">
+        <span>📋</span>
+        <span id="t-navOrders">طلباتي</span>
+      </button>
+    </nav>
+
+    <div id="detailModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event)">
+      <div class="modal-sheet" id="modalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    const I18N = {
+      ar: {
+        dir: 'rtl',
+        appName: 'كرائي',
+        tagline: 'اكري معداتك في دقائق • الجزائر',
+        searchPlaceholder: 'ابحث عن مثقاب، مولد، سقالة...',
+        wilayaLabel: '📍 الولاية:',
+        allWilayas: 'كل الولايات',
+        navHome: 'المعدات',
+        navAdd: 'أضف معدة',
+        navOrders: 'طلباتي',
+        availableTools: 'المعدات المتوفرة',
+        perDay: 'دج / يوم',
+        available: 'متاح الآن',
+        rented: 'محجوز حالياً',
+        rentBtn: 'اطلب الكراء',
+        unavailableBtn: 'غير متاح',
+        noResults: 'لا توجد معدات مطابقة للبحث أو الولاية المختارة.',
+        addTitle: 'إضافة معدة جديدة للكراء',
+        fieldName: 'اسم المعدة',
+        fieldCategory: 'الفئة',
+        fieldWilaya: 'الولاية',
+        fieldPrice: 'سعر الكراء اليومي (دج)',
+        fieldOwner: 'اسم المؤجِّر / الهاتف',
+        submitAdd: 'نشر المعدة الآن',
+        daysLabel: 'عدد الأيام:',
+        totalLabel: 'المجموع التقديري:',
+        confirmRent: 'تأكيد طلب الكراء',
+        ordersTitle: 'طلبات الكراء الخاصة بي',
+        noOrders: 'لم تقم بإرسال أي طلب كراء بعد.',
+        orderConfirmed: 'تم إرسال طلب الكراء بنجاح!',
+        toolAdded: 'تمت إضافة المعدة إلى القائمة بنجاح!',
+        fillRequired: 'يرجى ملء جميع الحقول المطلوبة بشكل صحيح.',
+        dayWord: 'يوم',
+        ownerPrefix: 'المؤجِّر:',
+        statusPending: 'قيد التأكيد'
+      },
+      fr: {
+        dir: 'ltr',
+        appName: 'Kiraï',
+        tagline: 'Louez vos outils en quelques minutes • DZ',
+        searchPlaceholder: 'Rechercher perceuse, groupe, échafaudage...',
+        wilayaLabel: '📍 Wilaya :',
+        allWilayas: 'Toutes les wilayas',
+        navHome: 'Équipements',
+        navAdd: 'Ajouter',
+        navOrders: 'Mes locations',
+        availableTools: 'Équipements disponibles',
+        perDay: 'DA / jour',
+        available: 'Disponible',
+        rented: 'Loué',
+        rentBtn: 'Louer',
+        unavailableBtn: 'Indisponible',
+        noResults: 'Aucun équipement trouvé pour ces filtres.',
+        addTitle: 'Publier un nouvel équipement',
+        fieldName: 'Nom de l’équipement',
+        fieldCategory: 'Catégorie',
+        fieldWilaya: 'Wilaya',
+        fieldPrice: 'Prix journalier (DA)',
+        fieldOwner: 'Loueur / Téléphone',
+        submitAdd: 'Publier maintenant',
+        daysLabel: 'Nombre de jours :',
+        totalLabel: 'Total estimé :',
+        confirmRent: 'Confirmer la location',
+        ordersTitle: 'Mes demandes de location',
+        noOrders: 'Aucune demande de location pour le moment.',
+        orderConfirmed: 'Demande de location envoyée !',
+        toolAdded: 'Équipement ajouté avec succès !',
+        fillRequired: 'Veuillez remplir tous les champs obligatoires.',
+        dayWord: 'jour(s)',
+        ownerPrefix: 'Loueur :',
+        statusPending: 'En attente'
+      },
+      en: {
+        dir: 'ltr',
+        appName: 'Kiraï',
+        tagline: 'Rent repair & work gear fast • Algeria',
+        searchPlaceholder: 'Search drill, generator, scaffold...',
+        wilayaLabel: '📍 Wilaya:',
+        allWilayas: 'All Wilayas',
+        navHome: 'Gear',
+        navAdd: 'List Gear',
+        navOrders: 'My Rentals',
+        availableTools: 'Available Equipment',
+        perDay: 'DZD / day',
+        available: 'Available',
+        rented: 'Rented',
+        rentBtn: 'Rent Now',
+        unavailableBtn: 'Unavailable',
+        noResults: 'No equipment matches your current filter.',
+        addTitle: 'List New Equipment for Rent',
+        fieldName: 'Equipment Name',
+        fieldCategory: 'Category',
+        fieldWilaya: 'Wilaya',
+        fieldPrice: 'Daily Price (DZD)',
+        fieldOwner: 'Owner / Phone',
+        submitAdd: 'Publish Listing',
+        daysLabel: 'Rental Days:',
+        totalLabel: 'Estimated Total:',
+        confirmRent: 'Confirm Rental Request',
+        ordersTitle: 'My Rental Requests',
+        noOrders: 'You have no rental requests yet.',
+        orderConfirmed: 'Rental request submitted!',
+        toolAdded: 'Equipment added to the list!',
+        fillRequired: 'Please fill in all required fields properly.',
+        dayWord: 'day(s)',
+        ownerPrefix: 'Owner:',
+        statusPending: 'Pending'
+      }
+    };
+
+    const CATEGORIES = [
+      { id: 'all', icon: '✨', ar: 'الكل', fr: 'Tout', en: 'All' },
+      { id: 'power', icon: '⚡', ar: 'كهربائية ويدوية', fr: 'Électroportatif', en: 'Power & Hand' },
+      { id: 'construction', icon: '🧱', ar: 'بناء وأشغال', fr: 'BTP & Travaux', en: 'Construction' },
+      { id: 'energy', icon: '🔋', ar: 'طاقة ولحام', fr: 'Énergie & Soudure', en: 'Power & Welding' },
+      { id: 'ladders', icon: '🪜', ar: 'سلالم ورفع', fr: 'Échelles & Levage', en: 'Ladders & Lift' }
+    ];
+
+    const WILAYAS = [
+      { id: '16 - الجزائر', ar: '16 - الجزائر', fr: '16 - Alger', en: '16 - Algiers' },
+      { id: '31 - وهران', ar: '31 - وهران', fr: '31 - Oran', en: '31 - Oran' },
+      { id: '25 - قسنطينة', ar: '25 - قسنطينة', fr: '25 - Constantine', en: '25 - Constantine' },
+      { id: '19 - سطيف', ar: '19 - سطيف', fr: '19 - Sétif', en: '19 - Sétif' },
+      { id: '09 - البليدة', ar: '09 - البليدة', fr: '09 - Blida', en: '09 - Blida' }
+    ];
+
+    let state = {
+      lang: 'ar',
+      tab: 'home',
+      category: 'all',
+      wilaya: 'all',
+      tools: [
+        {
+          id: 1,
+          icon: '🔨',
+          category: 'construction',
+          wilaya: '16 - الجزائر',
+          pricePerDay: 2200,
+          available: true,
+          owner: 'كريم • 0550 12 34 56',
+          name: { ar: 'مطرقة تكسير احترافية (Bosch)', fr: 'Marteau piqueur pro', en: 'Heavy Demolition Hammer' },
+          desc: {
+            ar: 'مناسبة لأشغال التهيئة وتكسير الخرسانة الخفيفة مع إزميلين مرفقين.',
+            fr: 'Idéal pour travaux de rénovation et démolition légère avec deux burins.',
+            en: 'Ideal for renovation and light concrete breaking with two chisels.'
+          }
+        },
+        {
+          id: 2,
+          icon: '⚡',
+          category: 'energy',
+          wilaya: '31 - وهران',
+          pricePerDay: 3500,
+          available: true,
+          owner: 'ياسين • 0661 89 45 10',
+          name: { ar: 'مولد كهربائي 3.5 كيلواط', fr: 'Groupe électrogène 3.5 kW', en: '3.5 kW Portable Generator' },
+          desc: {
+            ar: 'يعمل بالبنزين ومناسب للورشات الخارجية والمناسبات والإنارة الطارئة.',
+            fr: 'Fonctionne à l’essence, parfait pour chantiers et éclairage d’appoint.',
+            en: 'Gas-powered unit suitable for job sites, outdoor work, and backup power.'
+          }
+        },
+        {
+          id: 3,
+          icon: '🪜',
+          category: 'ladders',
+          wilaya: '19 - سطيف',
+          pricePerDay: 1400,
+          available: true,
+          owner: 'سمير • 0770 33 21 90',
+          name: { ar: 'سلم ألمنيوم مفصلي 4.5 متر', fr: 'Échelle alu articulée 4.5m', en: '4.5m Articulated Alu Ladder' },
+          desc: {
+            ar: 'خفيف الوزن ومتين لأعمال الطلاء والكهرباء والصيانة المنزلية.',
+            fr: 'Léger et stable pour peinture, électricité et entretien.',
+            en: 'Lightweight and sturdy for painting, electrical work, and repairs.'
+          }
+        },
+        {
+          id: 4,
+          icon: '🪚',
+          category: 'power',
+          wilaya: '25 - قسنطينة',
+          pricePerDay: 1200,
+          available: false,
+          owner: 'أمين • 0554 71 08 22',
+          name: { ar: 'منشار دائري للخشب والألمنيوم', fr: 'Scie circulaire bois/alu', en: 'Circular Saw for Wood & Alu' },
+          desc: {
+            ar: 'قطع دقيق وسريع لألواح الخشب والنجارة والتركيبات الداخلية.',
+            fr: 'Coupe nette et rapide pour menuiserie et agencement.',
+            en: 'Clean, fast cuts for carpentry, wood panels, and fittings.'
+          }
+        }
+      ],
+      orders: []
+    };
+
+    function t(key) {
+      return I18N[state.lang][key] || key;
+    }
+
+    function getWilayaName(id) {
+      const found = WILAYAS.find(w => w.id === id);
+      return found ? found[state.lang] : id;
+    }
+
+    function getCategoryName(id) {
+      const found = CATEGORIES.find(c => c.id === id);
+      return found ? found[state.lang] : id;
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.classList.add('show');
+      setTimeout(() => box.classList.remove('show'), 2600);
+    }
+
+    function setLanguage(lang) {
+      state.lang = lang;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = t('dir');
+      document.body.dir = t('dir');
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+
+      document.getElementById('t-appName').textContent = t('appName');
+      document.getElementById('t-tagline').textContent = t('tagline');
+      document.getElementById('searchInput').placeholder = t('searchPlaceholder');
+      document.getElementById('t-wilayaLabel').textContent = t('wilayaLabel');
+      document.getElementById('t-navHome').textContent = t('navHome');
+      document.getElementById('t-navAdd').textContent = t('navAdd');
+      document.getElementById('t-navOrders').textContent = t('navOrders');
+
+      populateWilayas();
+      renderCategories();
+      renderCurrentTab();
+    }
+
+    function populateWilayas() {
+      const select = document.getElementById('wilayaSelect');
+      const currentVal = state.wilaya;
+      select.innerHTML = `<option value="all">${t('allWilayas')}</option>` +
+        WILAYAS.map(w => `<option value="${w.id}">${w[state.lang]}</option>`).join('');
+      select.value = currentVal;
+    }
+
+    function renderCategories() {
+      const container = document.getElementById('categoryChips');
+      container.innerHTML = CATEGORIES.map(cat => `
+        <button class="cat-chip ${state.category === cat.id ? 'active' : ''}" onclick="selectCategory('${cat.id}')">
+          ${cat.icon} ${cat[state.lang]}
+        </button>
+      `).join('');
+    }
+
+    function selectCategory(catId) {
+      state.category = catId;
+      renderCategories();
+      renderTools();
+    }
+
+    function switchTab(tab) {
+      state.tab = tab;
+      ['home', 'add', 'orders'].forEach(id => {
+        document.getElementById(`nav-${id}`).classList.toggle('active', id === tab);
+      });
+      document.getElementById('homeFilters').style.display = tab === 'home' ? 'flex' : 'none';
+      document.querySelector('.search-box').style.display = tab === 'home' ? 'flex' : 'none';
+      renderCurrentTab();
+    }
+
+    function renderCurrentTab() {
+      if (state.tab === 'home') renderTools();
+      else if (state.tab === 'add') renderAddForm();
+      else if (state.tab === 'orders') renderOrders();
+    }
+
+    function renderTools() {
+      state.wilaya = document.getElementById('wilayaSelect').value;
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const main = document.getElementById('mainContent');
+
+      const filtered = state.tools.filter(item => {
+        const matchCat = state.category === 'all' || item.category === state.category;
+        const matchWilaya = state.wilaya === 'all' || item.wilaya === state.wilaya;
+        const textBlob = `${item.name.ar} ${item.name.fr} ${item.name.en} ${getWilayaName(item.wilaya)}`.toLowerCase();
+        const matchQuery = !q || textBlob.includes(q);
+        return matchCat && matchWilaya && matchQuery;
+      });
+
+      let html = `
+        <div class="section-head">
+          <span>${t('availableTools')}</span>
+          <span class="count-badge">${filtered.length}</span>
+        </div>
+      `;
+
+      if (filtered.length === 0) {
+        html += `<div class="empty-state">${t('noResults')}</div>`;
+      } else {
+        html += filtered.map(tool => `
+          <div class="tool-card" onclick="openToolModal(${tool.id})">
+            <div class="tool-thumb">${tool.icon}</div>
+            <div class="tool-body">
+              <div>
+                <div class="tool-top">
+                  <div class="tool-name">${tool.name[state.lang]}</div>
+                  <span class="status-pill ${tool.available ? 'status-avail' : 'status-rented'}">
+                    ${tool.available ? t('available') : t('rented')}
+                  </span>
+                </div>
+                <div class="tool-meta">📍 ${getWilayaName(tool.wilaya)} • ${getCategoryName(tool.category)}</div>
+              </div>
+              <div class="tool-bottom">
+                <div class="price-tag">${tool.pricePerDay.toLocaleString()} ${t('perDay')}</div>
+                <button class="quick-btn" ${!tool.available ? 'disabled' : ''} onclick="event.stopPropagation(); openToolModal(${tool.id})">
+                  ${tool.available ? t('rentBtn') : t('unavailableBtn')}
+                </button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      main.innerHTML = html;
+    }
+
+    function openToolModal(toolId) {
+      const tool = state.tools.find(x => x.id === toolId);
+      if (!tool) return;
+      const modal = document.getElementById('detailModal');
+      const box = document.getElementById('modalContent');
+
+      box.innerHTML = `
+        <div class="modal-head">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span style="font-size:32px;">${tool.icon}</span>
+            <div>
+              <div style="font-size:16px;font-weight:800;">${tool.name[state.lang]}</div>
+              <div style="font-size:12px;color:var(--text-muted);font-weight:600;">📍 ${getWilayaName(tool.wilaya)} • ${t('ownerPrefix')} ${tool.owner}</div>
+            </div>
+          </div>
+          <button class="close-btn" onclick="closeModal()">✕</button>
+        </div>
+        <p style="font-size:13px;line-height:1.6;color:var(--text-main);margin-bottom:14px;">${tool.desc[state.lang]}</p>
+        ${tool.available ? `
+          <div class="form-group">
+            <label>${t('daysLabel')}</label>
+            <input id="rentDays" type="number" class="form-control" min="1" max="30" value="2" oninput="updateRentTotal(${tool.pricePerDay})" />
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;background:var(--primary-light);padding:12px;border-radius:12px;margin:12px 0;">
+            <span style="font-size:13px;font-weight:700;color:var(--primary-deep);">${t('totalLabel')}</span>
+            <span id="rentTotal" style="font-size:16px;font-weight:800;color:var(--primary);">${(tool.pricePerDay * 2).toLocaleString()} ${t('perDay').split('/')[0]}</span>
+          </div>
+          <button class="primary-btn" onclick="submitRental(${tool.id})">${t('confirmRent')}</button>
+        ` : `
+          <div style="background:var(--danger-light);color:var(--danger);padding:12px;border-radius:12px;font-size:13px;font-weight:700;text-align:center;">
+            ${t('rented')}
+          </div>
+        `}
+      `;
+
+      modal.classList.add('open');
+    }
+
+    function updateRentTotal(pricePerDay) {
+      const days = Math.max(1, parseInt(document.getElementById('rentDays').value || '1', 10));
+      const currency = t('perDay').split('/')[0].trim();
+      document.getElementById('rentTotal').textContent = `${(days * pricePerDay).toLocaleString()} ${currency}`;
+    }
+
+    function submitRental(toolId) {
+      const tool = state.tools.find(x => x.id === toolId);
+      if (!tool) return;
+      const days = Math.max(1, parseInt(document.getElementById('rentDays').value || '1', 10));
+      const currency = t('perDay').split('/')[0].trim();
+      const total = days * tool.pricePerDay;
+
+      state.orders.unshift({
+        id: Date.now(),
+        toolName: tool.name,
+        wilaya: tool.wilaya,
+        days,
+        total,
+        currency
+      });
+
+      closeModal();
+      showToast(t('orderConfirmed'));
+      switchTab('orders');
+    }
+
+    function closeModal() {
+      document.getElementById('detailModal').classList.remove('open');
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === 'detailModal') closeModal();
+    }
+
+    function renderAddForm() {
+      const main = document.getElementById('mainContent');
+      main.innerHTML = `
+        <div class="section-head"><span>${t('addTitle')}</span></div>
+        <div class="form-card">
+          <div class="form-group">
+            <label>${t('fieldName')}</label>
+            <input id="newToolName" type="text" class="form-control" placeholder="مثلاً: آلة تلحيم كهربائية" />
+          </div>
+          <div class="form-group">
+            <label>${t('fieldCategory')}</label>
+            <select id="newToolCat" class="form-control">
+              ${CATEGORIES.filter(c => c.id !== 'all').map(c => `<option value="${c.id}">${c.icon} ${c[state.lang]}</option>`).join('')}
+            </select>
+          </div>
+          <div class="form-group">
+            <label>${t('fieldWilaya')}</label>
+            <select id="newToolWilaya" class="form-control">
+              ${WILAYAS.map(w => `<option value="${w.id}">${w[state.lang]}</option>`).join('')}
+            </select>
+          </div>
+          <div class="form-group">
+            <label>${t('fieldPrice')}</label>
+            <input id="newToolPrice" type="number" class="form-control" min="200" step="100" value="1800" />
+          </div>
+          <div class="form-group">
+            <label>${t('fieldOwner')}</label>
+            <input id="newToolOwner" type="text" class="form-control" placeholder="0550 00 00 00" />
+          </div>
+          <button class="primary-btn" onclick="createNewTool()">${t('submitAdd')}</button>
+        </div>
+      `;
+    }
+
+    function createNewTool() {
+      const nameVal = document.getElementById('newToolName').value.trim();
+      const catVal = document.getElementById('newToolCat').value;
+      const wilayaVal = document.getElementById('newToolWilaya').value;
+      const priceVal = parseInt(document.getElementById('newToolPrice').value || '0', 10);
+      const ownerVal = document.getElementById('newToolOwner').value.trim() || 'مؤجِّر محلي';
+
+      if (!nameVal || priceVal <= 0) {
+        showToast(t('fillRequired'));
+        return;
+      }
+
+      const catObj = CATEGORIES.find(c => c.id === catVal) || CATEGORIES[1];
+      state.tools.unshift({
+        id: Date.now(),
+        icon: catObj.icon,
+        category: catVal,
+        wilaya: wilayaVal,
+        pricePerDay: priceVal,
+        available: true,
+        owner: ownerVal,
+        name: { ar: nameVal, fr: nameVal, en: nameVal },
+        desc: {
+          ar: 'معدة مضافة حديثاً على منصة كرائي وجاهزة للكراء.',
+          fr: 'Équipement récemment ajouté sur Kiraï et prêt à être loué.',
+          en: 'Newly listed equipment on Kiraï ready for rent.'
+        }
+      });
+
+      showToast(t('toolAdded'));
+      switchTab('home');
+    }
+
+    function renderOrders() {
+      const main = document.getElementById('mainContent');
+      let html = `<div class="section-head"><span>${t('ordersTitle')}</span><span class="count-badge">${state.orders.length}</span></div>`;
+
+      if (state.orders.length === 0) {
+        html += `<div class="empty-state">${t('noOrders')}</div>`;
+      } else {
+        html += state.orders.map(o => `
+          <div class="order-item">
+            <div class="order-top">
+              <span>${o.toolName[state.lang]}</span>
+              <span class="status-pill status-avail">${t('statusPending')}</span>
+            </div>
+            <div class="order-sub">📍 ${getWilayaName(o.wilaya)} • ${o.days} ${t('dayWord')}</div>
+            <div class="price-tag">${o.total.toLocaleString()} ${o.currency}</div>
+          </div>
+        `).join('');
+      }
+
+      main.innerHTML = html;
+    }
+
+    populateWilayas();
+    renderCategories();
+    renderTools();
+  </script>
+</body>
+</html>
